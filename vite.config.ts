@@ -21,7 +21,11 @@ function listPublicFiles(publicDir: string, prefix = ''): string[] {
   return results;
 }
 
+const rawBase = process.env.VITE_BASE_PATH || '/';
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+
 export default defineConfig({
+  base,
   plugins: [react(), tailwindcss()],
   define: {
     __PUBLIC_FILES__: JSON.stringify(listPublicFiles(path.resolve(process.cwd(), 'public'))),

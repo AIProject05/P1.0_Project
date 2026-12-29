@@ -9,9 +9,19 @@ export function hasPublicAsset(urlPath: string): boolean {
   return AVAILABLE_PUBLIC_FILES.has(normalized);
 }
 
+export function resolvePublicAsset(urlPath: string): string {
+  if (!urlPath) return '';
+  if (/^(https?:)?\/\//i.test(urlPath) || urlPath.startsWith('data:')) {
+    return urlPath;
+  }
+  const base = import.meta.env.BASE_URL || '/';
+  const cleanPath = urlPath.startsWith('/') ? urlPath.slice(1) : urlPath;
+  return `${base}${cleanPath}`;
+}
+
 export function triggerFileDownload(urlPath: string, filename: string): void {
   const link = document.createElement('a');
-  link.href = urlPath;
+  link.href = resolvePublicAsset(urlPath);
   link.download = filename;
   link.rel = 'noopener noreferrer';
   document.body.appendChild(link);

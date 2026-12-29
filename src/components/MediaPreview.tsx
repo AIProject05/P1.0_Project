@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { ProjectItem } from '../types/portfolio';
-import { hasPublicAsset } from '../utils/assets';
+import { hasPublicAsset, resolvePublicAsset } from '../utils/assets';
 import { WorkflowPreview } from './WorkflowPreview';
 
 interface MediaPreviewProps {
@@ -34,8 +34,8 @@ export function MediaPreview({ project, gallery = false, className = '' }: Media
       <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--svg-bg)]">
         {activeItem.type === 'video' ? (
           <video
-            src={activeItem.src}
-            poster={activeItem.poster}
+            src={resolvePublicAsset(activeItem.src)}
+            poster={activeItem.poster ? resolvePublicAsset(activeItem.poster) : undefined}
             autoPlay
             loop
             muted
@@ -50,7 +50,7 @@ export function MediaPreview({ project, gallery = false, className = '' }: Media
           />
         ) : (
           <img
-            src={activeItem.src}
+            src={resolvePublicAsset(activeItem.src)}
             alt={activeItem.alt}
             loading="lazy"
             onError={() =>

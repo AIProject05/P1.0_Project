@@ -10,7 +10,9 @@
     "dev": "vite --host 127.0.0.1",
     "build": "npm run typecheck && vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node test-cases/verify-gh-pages.mjs",
+    "test:live": "node test-cases/verify-gh-pages.mjs --live"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",

@@ -61,8 +61,14 @@ media: [
 
 Never commit `.env` files, API keys, Telegram bot tokens, Supabase secret keys, OAuth refresh tokens, or private Google Drive folder IDs anywhere in this repository or `public/`.
 
-## Deploying to Vercel
+## Deploying to GitHub Pages
 
-1. Push this repository to GitHub.
-2. Import the project in Vercel (framework preset: **Vite**, build command: `npm run build`, output directory: `dist`).
-3. `vercel.json` configures long-lived immutable caching for `/assets/*` and baseline security headers (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`).
+1. Push this repository to GitHub (`main` or `master`).
+2. In your repository on GitHub, go to **Settings → Pages**.
+3. Under **Build and deployment → Source**, select **GitHub Actions**.
+4. The workflow at `.github/workflows/deploy.yml` automatically runs `npm run build` with the correct base path (`/${repo-name}/` for project pages, or `/` for a `*.github.io` repo / custom domain) and publishes `dist/`.
+
+Once deployed, the site will be live at:
+`https://aiproject05.github.io/P1.0_Project/`
+
+> If you previously linked this repository to Vercel, disconnect/delete the project in your Vercel dashboard to stop Vercel deployments.

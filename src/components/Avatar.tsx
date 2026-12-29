@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { hasPublicAsset } from '../utils/assets';
+import { hasPublicAsset, resolvePublicAsset } from '../utils/assets';
 
 interface AvatarProps {
   src: string;
@@ -26,7 +26,7 @@ export function Avatar({ src, alt, initials, className = '' }: AvatarProps) {
 
   return (
     <img
-      src={src}
+      src={resolvePublicAsset(src)}
       alt={alt}
       loading="eager"
       decoding="async"
