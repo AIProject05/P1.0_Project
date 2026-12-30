@@ -1,4 +1,4 @@
-import { ArrowUpRight, CheckCircle2, ExternalLink, Lock } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ExternalLink } from 'lucide-react';
 import type { ProjectItem } from '../types/portfolio';
 import { InlineText } from './InlineText';
 import { MediaPreview } from './MediaPreview';
@@ -10,122 +10,63 @@ interface FlagshipCardProps {
 
 export function FlagshipProjectCard({ project, onOpen }: FlagshipCardProps) {
   return (
-    <article className="surface-card surface-card-interactive flex h-full flex-col overflow-hidden rounded-xl">
-      {/* Clickable demo media / SVG preview */}
+    <article className="surface-card surface-card-interactive flex h-full flex-col overflow-hidden rounded-2xl p-5">
+      {/* Clickable schematic diagram / demo media */}
       <button
         type="button"
         onClick={(e) => onOpen(project.id, e.currentTarget)}
         aria-label={`Open case study for ${project.title}`}
-        className="block w-full border-b border-[var(--border)] p-3 pb-3 text-left cursor-pointer"
+        className="block w-full overflow-hidden rounded-xl border border-transparent text-left transition-colors cursor-pointer"
       >
-        <MediaPreview project={project} />
+        <MediaPreview project={project} className="border-none" />
       </button>
 
-      <div className="flex flex-1 flex-col p-5 pt-4">
-        {/* Top meta row */}
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-xs font-semibold text-[var(--accent)]">
-              {project.id} / 17
-            </span>
-            <span className="rounded border border-[var(--highlight-border)] bg-[var(--highlight-bg)] px-2 py-0.5 font-mono text-[10.5px] font-semibold text-[var(--highlight-text)]">
-              {project.ownership}
-            </span>
-          </div>
-          {project.code && (
-            <span className="font-mono text-[11px] text-[var(--text-muted)]">{project.code}</span>
+      <div className="mt-4 flex flex-1 flex-col">
+        <div className="flex items-center justify-between gap-2">
+          <span className="font-mono text-[10.5px] font-medium uppercase tracking-wider text-[var(--accent)]">
+            {project.id} / 17
+          </span>
+          {project.links?.liveUrl && (
+            <a
+              href={project.links.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-mono text-[10.5px] text-[var(--text-muted)] transition-colors hover:text-[var(--accent)]"
+            >
+              <ExternalLink className="h-3 w-3" />
+              {project.links.liveLabel ?? 'Live'}
+            </a>
           )}
         </div>
 
-        <h3 className="mt-3 text-lg font-bold tracking-tight text-[var(--text)] leading-snug">
+        <h3 className="mt-2 font-serif-display text-[1.35rem] font-medium leading-[1.22] tracking-tight text-[var(--text)]">
           <button
             type="button"
             onClick={(e) => onOpen(project.id, e.currentTarget)}
             className="text-left transition-colors hover:text-[var(--accent)] cursor-pointer"
           >
-            {project.title}
+            {project.shortTitle ?? project.title}
           </button>
         </h3>
 
-        <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+        <p className="mt-2.5 text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
           <InlineText text={project.summary} />
         </p>
 
-        {/* Honest scale/reliability badges */}
-        <div className="mt-3.5 flex flex-wrap gap-1.5">
-          {project.badges.map((badge) => (
-            <span
-              key={badge}
-              className="rounded-md border border-[var(--badge-ok-border)] bg-[var(--badge-ok-bg)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--badge-ok-text)]"
-            >
-              {badge}
-            </span>
-          ))}
-        </div>
+        {/* Bottom action */}
+        <div className="mt-auto pt-5 flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={(e) => onOpen(project.id, e.currentTarget)}
+            className="group inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[var(--text)] transition-colors hover:text-[var(--accent)] cursor-pointer"
+          >
+            View Project
+            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+          </button>
 
-        {/* Tech tags */}
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {project.tech.slice(0, 5).map((tag) => (
-            <span
-              key={tag}
-              className="rounded border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-[10.5px] text-[var(--text-muted)]"
-            >
-              {tag}
-            </span>
-          ))}
-          {project.tech.length > 5 && (
-            <span className="rounded border border-[var(--border)] px-2 py-0.5 font-mono text-[10.5px] text-[var(--text-muted)]">
-              +{project.tech.length - 5}
-            </span>
+          {project.code && (
+            <span className="font-mono text-[10.5px] text-[var(--text-muted)]">{project.code}</span>
           )}
-        </div>
-
-        {/* Footer actions */}
-        <div className="mt-auto pt-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={(e) => onOpen(project.id, e.currentTarget)}
-              className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--accent)] transition-opacity hover:opacity-80 cursor-pointer"
-            >
-              Read Case Study
-              <ArrowUpRight className="h-4 w-4" />
-            </button>
-
-            {project.links?.liveUrl && (
-              <a
-                href={project.links.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:text-[var(--text)]"
-              >
-                <ExternalLink className="h-3.5 w-3.5" />
-                {project.links.liveLabel ?? 'Live'}
-              </a>
-            )}
-
-            {project.links?.relatedUrl && (
-              <a
-                href={project.links.relatedUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:text-[var(--text)]"
-              >
-                <ExternalLink className="h-3.5 w-3.5" />
-                {project.links.relatedLabel ?? 'Output'}
-              </a>
-            )}
-          </div>
-
-          {!project.links?.liveUrl && !project.links?.repoUrl && (
-            <span className="inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)]">
-              <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />
-              <span className="hidden xl:inline">{project.repoStatus}</span>
-              <span className="xl:hidden">Private repo</span>
-            </span>
-          )}
-          </div>
         </div>
       </div>
     </article>
@@ -134,28 +75,28 @@ export function FlagshipProjectCard({ project, onOpen }: FlagshipCardProps) {
 
 export function CompactProjectCard({ project, onOpen }: FlagshipCardProps) {
   return (
-    <article className="surface-card surface-card-interactive flex h-full flex-col rounded-xl p-5">
+    <article className="surface-card surface-card-interactive flex h-full flex-col rounded-2xl p-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-mono text-xs font-semibold text-[var(--accent)]">
+          <span className="font-mono text-[11px] font-semibold text-[var(--accent)]">
             {project.id} / 17
           </span>
           {project.code && (
-            <span className="rounded border border-[var(--border)] bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[10.5px] text-[var(--text-secondary)]">
+            <span className="rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-secondary)]">
               {project.code}
             </span>
           )}
         </div>
 
         {project.validationBadge && (
-          <span className="inline-flex items-center gap-1 rounded-md border border-[var(--highlight-border)] bg-[var(--highlight-bg)] px-2 py-0.5 font-mono text-[10.5px] font-semibold text-[var(--highlight-text)]">
+          <span className="inline-flex items-center gap-1 rounded-full border border-[var(--highlight-border)] bg-[var(--highlight-bg)] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--highlight-text)]">
             <CheckCircle2 className="h-3 w-3 shrink-0" aria-hidden="true" />
             {project.validationBadge}
           </span>
         )}
       </div>
 
-      <h3 className="mt-3 text-base font-bold tracking-tight text-[var(--text)] leading-snug">
+      <h3 className="mt-3 font-serif-display text-[1.28rem] font-medium leading-snug tracking-tight text-[var(--text)]">
         <button
           type="button"
           onClick={(e) => onOpen(project.id, e.currentTarget)}
@@ -166,10 +107,10 @@ export function CompactProjectCard({ project, onOpen }: FlagshipCardProps) {
       </h3>
 
       <p className="mt-1 font-mono text-[11px] text-[var(--text-muted)]">
-        {project.groupLabel} · {project.ownership}
+        {project.groupLabel} · {project.period}
       </p>
 
-      <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+      <p className="mt-2.5 text-[13.5px] leading-relaxed text-[var(--text-secondary)]">
         <InlineText text={project.summary} />
       </p>
 
@@ -177,42 +118,40 @@ export function CompactProjectCard({ project, onOpen }: FlagshipCardProps) {
         {project.tech.slice(0, 4).map((tag) => (
           <span
             key={tag}
-            className="rounded border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-[10.5px] text-[var(--text-muted)]"
+            className="rounded-full border border-[var(--border)] bg-[var(--bg-subtle)]/70 px-2.5 py-0.5 font-mono text-[10.5px] text-[var(--text-muted)]"
           >
             {tag}
           </span>
         ))}
         {project.tech.length > 4 && (
-          <span className="rounded border border-[var(--border)] px-2 py-0.5 font-mono text-[10.5px] text-[var(--text-muted)]">
+          <span className="rounded-full border border-[var(--border)] px-2 py-0.5 font-mono text-[10.5px] text-[var(--text-muted)]">
             +{project.tech.length - 4}
           </span>
         )}
       </div>
 
       <div className="mt-auto pt-5">
-        <div className="flex items-center justify-between gap-2 border-t border-[var(--border)] pt-4">
-        <button
-          type="button"
-          onClick={(e) => onOpen(project.id, e.currentTarget)}
-          className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--accent)] transition-opacity hover:opacity-80 cursor-pointer"
-        >
-          Read Case Study
-          <ArrowUpRight className="h-4 w-4" />
-        </button>
-
-        {project.links?.liveUrl ? (
-          <a
-            href={project.links.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--text-secondary)] hover:text-[var(--text)]"
+        <div className="flex items-center justify-between gap-2 border-t border-[var(--border)] pt-3.5">
+          <button
+            type="button"
+            onClick={(e) => onOpen(project.id, e.currentTarget)}
+            className="group inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--text)] transition-colors hover:text-[var(--accent)] cursor-pointer"
           >
-            <ExternalLink className="h-3 w-3" />
-            {project.links.liveLabel ?? 'Live'}
-          </a>
-        ) : (
-          <span className="font-mono text-[10.5px] text-[var(--text-muted)]">{project.period}</span>
-        )}
+            View Case Study
+            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+          </button>
+
+          {project.links?.liveUrl && (
+            <a
+              href={project.links.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--text-secondary)] hover:text-[var(--accent)]"
+            >
+              <ExternalLink className="h-3 w-3" />
+              {project.links.liveLabel ?? 'Live'}
+            </a>
+          )}
         </div>
       </div>
     </article>

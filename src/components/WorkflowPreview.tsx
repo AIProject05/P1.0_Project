@@ -6,8 +6,8 @@ interface WorkflowPreviewProps {
 }
 
 /**
- * Restrained inline SVG architecture preview shown when no demo GIF/MP4/screenshot
- * has been supplied yet under public/projects/.
+ * Moonlit Atlas minimal schematic line-art SVG previews shown on project cards
+ * and as fallback when no demo media file is present under public/projects/.
  */
 export function WorkflowPreview({ project, compact = false }: WorkflowPreviewProps) {
   if (project.id === '08') return <PreviewRagTelegram />;
@@ -19,376 +19,251 @@ export function WorkflowPreview({ project, compact = false }: WorkflowPreviewPro
 
 function SvgFrame({
   label,
-  tag,
   children,
 }: {
   label: string;
-  tag: string;
   children: React.ReactNode;
 }) {
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[var(--svg-bg)]">
+    <div className="relative h-full w-full overflow-hidden bg-transparent">
       <svg
-        viewBox="0 0 480 270"
+        viewBox="0 0 360 190"
         className="h-full w-full block"
         role="img"
         aria-label={label}
         xmlns="http://www.w3.org/2000/svg"
       >
-        <defs>
-          <pattern id={`dots-${tag}`} width="20" height="20" patternUnits="userSpaceOnUse">
-            <circle cx="1.5" cy="1.5" r="0.9" fill="var(--grid-dot)" />
-          </pattern>
-        </defs>
-        <rect width="480" height="270" fill="var(--svg-bg)" />
-        <rect width="480" height="270" fill={`url(#dots-${tag})`} />
         {children}
       </svg>
     </div>
   );
 }
 
+/** Project 08: Document -> Stacked Isometric Planes -> Telegram */
 function PreviewRagTelegram() {
   return (
-    <SvgFrame
-      tag="r1"
-      label="Workflow preview: Hybrid RAG LangGraph Telegram assistant with Render cron ingestion"
-    >
-      {/* Top cron lane */}
-      <rect x="28" y="24" width="424" height="58" rx="8" fill="var(--svg-node)" stroke="var(--svg-stroke)" />
-      <text x="44" y="44" fill="var(--text-muted)" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
-        CRON SERVICE · 17,47 * * * * UTC
-      </text>
-      <rect x="44" y="52" width="110" height="20" rx="4" fill="var(--accent-soft)" stroke="var(--accent-border)" />
-      <text x="99" y="65" textAnchor="middle" fill="var(--accent)" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
-        Drive / Docling
-      </text>
-      <line x1="154" y1="62" x2="184" y2="62" stroke="var(--svg-line)" strokeWidth="1.4" />
-      <polygon points="184,58.5 190,62 184,65.5" fill="var(--svg-line)" />
-      <rect x="192" y="52" width="116" height="20" rx="4" fill="var(--bg-subtle)" stroke="var(--svg-stroke)" />
-      <text x="250" y="65" textAnchor="middle" fill="var(--text-secondary)" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
-        768d Embeddings
-      </text>
-      <line x1="308" y1="62" x2="338" y2="62" stroke="var(--svg-line)" strokeWidth="1.4" />
-      <polygon points="338,58.5 344,62 338,65.5" fill="var(--svg-line)" />
-      <rect x="346" y="52" width="90" height="20" rx="4" fill="var(--bg-subtle)" stroke="var(--svg-stroke)" />
-      <text x="391" y="65" textAnchor="middle" fill="var(--text-secondary)" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
-        Staged Swap
-      </text>
+    <SvgFrame label="Schematic diagram: Document ingestion through hybrid RAG layers to Telegram assistant">
+      {/* Subtle orbital circle behind center */}
+      <circle cx="180" cy="96" r="68" stroke="var(--orbit-line)" strokeWidth="1" strokeDasharray="3 4" fill="none" />
 
-      {/* Connector down to pgvector */}
-      <line x1="391" y1="82" x2="391" y2="112" stroke="var(--accent)" strokeWidth="1.3" strokeDasharray="4 3" />
-      <line x1="391" y1="112" x2="210" y2="112" stroke="var(--accent)" strokeWidth="1.3" strokeDasharray="4 3" />
-      <line x1="210" y1="112" x2="210" y2="128" stroke="var(--accent)" strokeWidth="1.3" />
-      <polygon points="206.5,126 210,132 213.5,126" fill="var(--accent)" />
-
-      {/* Main LangGraph web lane */}
-      <text x="28" y="120" fill="var(--text-muted)" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
-        WEB RUNTIME · LANGGRAPH
-      </text>
-      <rect x="28" y="134" width="102" height="58" rx="8" fill="var(--svg-node)" stroke="var(--svg-stroke)" />
-      <text x="79" y="159" textAnchor="middle" fill="var(--text)" fontSize="11" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
-        Telegram
-      </text>
-      <text x="79" y="176" textAnchor="middle" fill="var(--text-muted)" fontSize="9" fontFamily="JetBrains Mono, monospace">
-        /rule + scope
-      </text>
-
-      <line x1="130" y1="163" x2="152" y2="163" stroke="var(--svg-line)" strokeWidth="1.5" />
-      <polygon points="150,159.5 156,163 150,166.5" fill="var(--svg-line)" />
-
-      <rect x="158" y="134" width="114" height="58" rx="8" fill="var(--svg-node)" stroke="var(--accent-border)" strokeWidth="1.4" />
-      <text x="215" y="159" textAnchor="middle" fill="var(--accent)" fontSize="11" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
-        Hybrid RAG
-      </text>
-      <text x="215" y="176" textAnchor="middle" fill="var(--text-secondary)" fontSize="9" fontFamily="JetBrains Mono, monospace">
-        FTS + pgvector
-      </text>
-
-      <line x1="272" y1="163" x2="294" y2="163" stroke="var(--svg-line)" strokeWidth="1.5" />
-      <polygon points="292,159.5 298,163 292,166.5" fill="var(--svg-line)" />
-
-      <rect x="300" y="134" width="152" height="58" rx="8" fill="var(--svg-node)" stroke="var(--svg-stroke)" />
-      <text x="376" y="159" textAnchor="middle" fill="var(--text)" fontSize="11" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
-        Audit &amp; Reply
-      </text>
-      <text x="376" y="176" textAnchor="middle" fill="var(--text-muted)" fontSize="9" fontFamily="JetBrains Mono, monospace">
-        citations · repair
-      </text>
-
-      {/* Bottom status bar */}
-      <rect x="28" y="210" width="424" height="34" rx="6" fill="var(--svg-node)" stroke="var(--svg-stroke)" />
-      <circle cx="45" cy="227" r="3.5" fill="var(--accent)" />
-      <text x="56" y="230.5" fill="var(--text-secondary)" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
-        gemini-4-hydrogen · flash-lite fallback · leases · RRF
-      </text>
-    </SvgFrame>
-  );
-}
-
-function PreviewInventoryBot() {
-  const cells = Array.from({ length: 21 }, (_, idx) => idx);
-  return (
-    <SvgFrame
-      tag="y1"
-      label="Workflow preview: Gemini Vision card recognition, idempotent writes, and 7 by 7 inventory grids"
-    >
-      {/* Photo input */}
-      <rect x="28" y="42" width="102" height="106" rx="8" fill="var(--svg-node)" stroke="var(--svg-stroke)" />
-      <rect x="42" y="56" width="74" height="54" rx="5" fill="var(--bg-subtle)" stroke="var(--svg-stroke)" />
-      <rect x="58" y="64" width="42" height="38" rx="3" fill="var(--accent-soft)" stroke="var(--accent-border)" />
-      <line x1="65" y1="74" x2="93" y2="74" stroke="var(--accent)" strokeWidth="1.5" />
-      <line x1="65" y1="82" x2="88" y2="82" stroke="var(--svg-line)" strokeWidth="1.2" />
-      <line x1="65" y1="90" x2="91" y2="90" stroke="var(--svg-line)" strokeWidth="1.2" />
-      <text x="79" y="131" textAnchor="middle" fill="var(--text)" fontSize="10" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
-        Card Photo / CSV
-      </text>
-
-      <line x1="130" y1="95" x2="156" y2="95" stroke="var(--svg-line)" strokeWidth="1.5" />
-      <polygon points="154,91.5 160,95 154,98.5" fill="var(--svg-line)" />
-
-      {/* Center verify & idempotent node */}
-      <rect x="162" y="42" width="132" height="106" rx="8" fill="var(--svg-node)" stroke="var(--accent-border)" strokeWidth="1.4" />
-      <text x="228" y="66" textAnchor="middle" fill="var(--accent)" fontSize="10.5" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif">
-        Gemini Vision
-      </text>
-      <text x="228" y="82" textAnchor="middle" fill="var(--text-muted)" fontSize="9" fontFamily="JetBrains Mono, monospace">
-        + Yuyutei lookup
-      </text>
-      <rect x="178" y="95" width="100" height="19" rx="4" fill="var(--bg-subtle)" stroke="var(--svg-stroke)" />
-      <text x="228" y="108" textAnchor="middle" fill="var(--text-secondary)" fontSize="8.8" fontFamily="JetBrains Mono, monospace">
-        owner review
-      </text>
-      <rect x="178" y="120" width="100" height="19" rx="4" fill="var(--accent-soft)" stroke="var(--accent-border)" />
-      <text x="228" y="133" textAnchor="middle" fill="var(--accent)" fontSize="8.8" fontFamily="JetBrains Mono, monospace">
-        idempotent key
-      </text>
-
-      <line x1="294" y1="95" x2="320" y2="95" stroke="var(--svg-line)" strokeWidth="1.5" />
-      <polygon points="318,91.5 324,95 318,98.5" fill="var(--svg-line)" />
-
-      {/* Mini grid output representation */}
-      <rect x="326" y="42" width="126" height="106" rx="8" fill="var(--svg-node)" stroke="var(--svg-stroke)" />
-      <text x="389" y="61" textAnchor="middle" fill="var(--text)" fontSize="9.5" fontWeight="600" fontFamily="JetBrains Mono, monospace">
-        7×7 PNG GRID
-      </text>
-      <g transform="translate(340, 70)">
-        {cells.map((idx) => {
-          const col = idx % 7;
-          const row = Math.floor(idx / 7);
-          const highlight = idx === 3 || idx === 11 || idx === 16;
-          return (
-            <rect
-              key={idx}
-              x={col * 14.5}
-              y={row * 16}
-              width="11.5"
-              height="13"
-              rx="1.5"
-              fill={highlight ? 'var(--accent-soft)' : 'var(--bg-subtle)'}
-              stroke={highlight ? 'var(--accent-border)' : 'var(--svg-stroke)'}
-              strokeWidth="0.9"
-            />
-          );
-        })}
+      {/* Left document */}
+      <g transform="translate(36, 56)" stroke="var(--svg-line)" strokeWidth="1.6" fill="var(--svg-node)">
+        <rect x="0" y="0" width="54" height="72" rx="6" />
+        <line x1="11" y1="18" x2="43" y2="18" strokeOpacity="0.9" />
+        <line x1="11" y1="29" x2="43" y2="29" strokeOpacity="0.7" />
+        <line x1="11" y1="40" x2="36" y2="40" strokeOpacity="0.7" />
+        <line x1="11" y1="51" x2="30" y2="51" strokeOpacity="0.55" />
       </g>
-      <text x="389" y="136" textAnchor="middle" fill="var(--text-muted)" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-        2240×3000 · 49/pg
-      </text>
 
-      {/* Bottom specs bar */}
-      <rect x="28" y="172" width="424" height="68" rx="8" fill="var(--svg-node)" stroke="var(--svg-stroke)" />
-      <text x="46" y="196" fill="var(--text-muted)" fontSize="9.2" fontFamily="JetBrains Mono, monospace">
-        AUTOMATED DAILY MAINTENANCE · ASIA/HO_CHI_MINH
-      </text>
-      <rect x="46" y="206" width="120" height="22" rx="4" fill="var(--bg-subtle)" stroke="var(--svg-stroke)" />
-      <text x="106" y="220" textAnchor="middle" fill="var(--text-secondary)" fontSize="9" fontFamily="JetBrains Mono, monospace">
-        00:00 Backup
-      </text>
-      <rect x="178" y="206" width="124" height="22" rx="4" fill="var(--bg-subtle)" stroke="var(--svg-stroke)" />
-      <text x="240" y="220" textAnchor="middle" fill="var(--text-secondary)" fontSize="9" fontFamily="JetBrains Mono, monospace">
-        00:30 Grid Sync
-      </text>
-      <rect x="314" y="206" width="120" height="22" rx="4" fill="var(--accent-soft)" stroke="var(--accent-border)" />
-      <text x="374" y="220" textAnchor="middle" fill="var(--accent)" fontSize="9" fontFamily="JetBrains Mono, monospace">
-        Shift-JIS / UTF-8
-      </text>
+      {/* Arrow 1 */}
+      <path d="M98 92 H122 M116 86 L122 92 L116 98" stroke="var(--accent)" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+
+      {/* Center stacked isometric RAG planes */}
+      <g transform="translate(180, 96)">
+        <polygon points="0,12 46,34 0,56 -46,34" fill="var(--svg-plane)" stroke="var(--svg-line)" strokeWidth="1.3" />
+        <polygon points="0,-6 46,16 0,38 -46,16" fill="var(--svg-plane)" stroke="var(--accent)" strokeWidth="1.4" opacity="0.88" />
+        <polygon points="0,-24 46,-2 0,20 -46,-2" fill="var(--svg-plane-top)" stroke="var(--accent-bright)" strokeWidth="1.5" />
+        <polygon points="0,-42 46,-20 0,2 -46,-20" fill="var(--svg-plane-top)" stroke="var(--accent-bright)" strokeWidth="1.5" opacity="0.95" />
+      </g>
+
+      {/* Arrow 2 */}
+      <path d="M236 92 H260 M254 86 L260 92 L254 98" stroke="var(--accent)" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+
+      {/* Right Telegram circle */}
+      <g transform="translate(296, 92)">
+        <circle cx="0" cy="0" r="28" fill="var(--svg-node)" stroke="var(--accent)" strokeWidth="1.5" />
+        <path
+          d="M-11 1 L11 -9 L6 12 L-1 5 L-11 1 Z M-1 5 L11 -9"
+          stroke="var(--text)"
+          strokeWidth="1.4"
+          fill="var(--svg-plane)"
+          strokeLinejoin="round"
+        />
+      </g>
     </SvgFrame>
   );
 }
 
-function PreviewShopWebsite() {
+/** Project 09: Image frame -> 3 recognition pills (Product / Card / Recognition) */
+function PreviewInventoryBot() {
   return (
-    <SvgFrame
-      tag="w1"
-      label="Workflow preview: Chow05 Shop Website live catalogue across JP, EN, and AE editions"
-    >
-      {/* Browser chrome */}
-      <rect x="32" y="24" width="416" height="220" rx="10" fill="var(--svg-node)" stroke="var(--svg-stroke)" strokeWidth="1.2" />
-      <line x1="32" y1="54" x2="448" y2="54" stroke="var(--svg-stroke)" />
-      <circle cx="50" cy="39" r="3.5" fill="var(--svg-stroke)" />
-      <circle cx="63" cy="39" r="3.5" fill="var(--svg-stroke)" />
-      <circle cx="76" cy="39" r="3.5" fill="var(--svg-stroke)" />
-      <rect x="104" y="30" width="212" height="18" rx="4" fill="var(--bg-subtle)" stroke="var(--svg-stroke)" />
-      <text x="210" y="42" textAnchor="middle" fill="var(--text-secondary)" fontSize="9" fontFamily="JetBrains Mono, monospace">
-        www.chow05.click
-      </text>
-      <rect x="372" y="30" width="60" height="18" rx="9" fill="var(--accent-soft)" stroke="var(--accent-border)" />
-      <circle cx="384" cy="39" r="2.8" fill="var(--accent)" />
-      <text x="408" y="42" textAnchor="middle" fill="var(--accent)" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-        LIVE
-      </text>
+    <SvgFrame label="Schematic diagram: Card photo recognition pipeline into structured inventory fields">
+      <circle cx="110" cy="96" r="64" stroke="var(--orbit-line)" strokeWidth="1" strokeDasharray="3 4" fill="none" />
 
-      {/* Search bar & edition tabs */}
-      <rect x="52" y="68" width="238" height="24" rx="5" fill="var(--bg-subtle)" stroke="var(--svg-stroke)" />
-      <text x="64" y="83" fill="var(--text-muted)" fontSize="9" fontFamily="JetBrains Mono, monospace">
-        Web Worker search (EN/JP/Code)
-      </text>
-      {['JP', 'EN', 'AE'].map((ed, i) => (
-        <g key={ed} transform={`translate(${304 + i * 44}, 68)`}>
+      {/* Left viewfinder box */}
+      <g transform="translate(46, 52)" stroke="var(--accent)" strokeWidth="1.6" fill="none">
+        <path d="M0 16 V0 H16 M76 0 H92 V16 M92 68 V84 H76 M16 84 H0 V68" strokeLinecap="round" />
+        <rect x="12" y="14" width="68" height="56" rx="4" fill="var(--svg-plane)" stroke="var(--svg-line)" strokeWidth="1.3" />
+        <circle cx="32" cy="34" r="6" stroke="var(--accent-bright)" strokeWidth="1.4" />
+        <path d="M18 62 L38 42 L54 55 L64 46 L76 62" stroke="var(--text)" strokeWidth="1.4" strokeLinejoin="round" />
+      </g>
+
+      {/* Connector branching */}
+      <path
+        d="M144 94 H176 M176 94 V48 H200 M176 94 H200 M176 94 V140 H200"
+        stroke="var(--svg-line)"
+        strokeWidth="1.4"
+        fill="none"
+      />
+      <circle cx="176" cy="94" r="2.8" fill="var(--accent)" />
+
+      {/* Right pills */}
+      {[
+        { y: 30, label: 'Product', icon: '□' },
+        { y: 76, label: 'Card ID', icon: '▤' },
+        { y: 122, label: 'Verified', icon: '✓' },
+      ].map((item, idx) => (
+        <g key={item.label} transform={`translate(204, ${item.y})`}>
           <rect
-            width="38"
-            height="24"
-            rx="5"
-            fill={i === 0 ? 'var(--accent-soft)' : 'var(--bg-subtle)'}
-            stroke={i === 0 ? 'var(--accent-border)' : 'var(--svg-stroke)'}
+            x="0"
+            y="0"
+            width="112"
+            height="36"
+            rx="10"
+            fill={idx === 2 ? 'var(--svg-plane-top)' : 'var(--svg-node)'}
+            stroke={idx === 2 ? 'var(--accent)' : 'var(--svg-line)'}
+            strokeWidth="1.3"
           />
           <text
-            x="19"
-            y="15.5"
-            textAnchor="middle"
-            fill={i === 0 ? 'var(--accent)' : 'var(--text-secondary)'}
-            fontSize="9.5"
-            fontWeight="600"
+            x="16"
+            y="22.5"
+            fill="var(--accent)"
+            fontSize="12"
             fontFamily="JetBrains Mono, monospace"
           >
-            {ed}
+            {item.icon}
+          </text>
+          <text
+            x="36"
+            y="22"
+            fill="var(--text)"
+            fontSize="11.5"
+            fontWeight="500"
+            fontFamily="Plus Jakarta Sans, sans-serif"
+          >
+            {item.label}
           </text>
         </g>
       ))}
-
-      {/* Mini card grid */}
-      {[0, 1, 2, 3].map((i) => (
-        <g key={i} transform={`translate(${52 + i * 97}, 106)`}>
-          <rect width="85" height="96" rx="6" fill="var(--bg-subtle)" stroke="var(--svg-stroke)" />
-          <rect x="8" y="8" width="69" height="52" rx="4" fill="var(--svg-node)" stroke="var(--svg-stroke)" />
-          <rect x="8" y="67" width="46" height="6" rx="2" fill="var(--svg-line)" opacity="0.55" />
-          <rect x="8" y="79" width="28" height="8" rx="3" fill="var(--accent-soft)" />
-          <text x="77" y="86" textAnchor="end" fill="var(--text-muted)" fontSize="8" fontFamily="JetBrains Mono, monospace">
-            QTY
-          </text>
-        </g>
-      ))}
-
-      {/* Polling footer strip */}
-      <line x1="32" y1="216" x2="448" y2="216" stroke="var(--svg-stroke)" />
-      <text x="52" y="233" fill="var(--text-muted)" fontSize="9" fontFamily="JetBrains Mono, monospace">
-        /api/catalogue · 5s ETag poll · Drive rev URLs · 3 Supabase DBs
-      </text>
     </SvgFrame>
   );
 }
 
-function PreviewVideoPlatform() {
-  const stages = [
-    { id: '01', name: 'script', sub: 'Gemini' },
-    { id: '02', name: 'speech', sub: 'TTS / 409' },
-    { id: '03', name: 'prompts', sub: 'SRT map' },
-    { id: '04', name: 'images', sub: 'pinned' },
-    { id: '05', name: 'package', sub: 'ZIP pack' },
-  ];
+/** Project 10: Minimal wireframe e-commerce browser */
+function PreviewShopWebsite() {
   return (
-    <SvgFrame
-      tag="v1"
-      label="Workflow preview: 5-stage checkpointed video content generation pipeline"
-    >
-      <text x="28" y="42" fill="var(--text-muted)" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
-        FIFO QUEUE · DB CHECKPOINT AFTER EVERY STAGE
-      </text>
+    <SvgFrame label="Schematic diagram: Chow05 live e-commerce storefront catalogue">
+      <circle cx="180" cy="96" r="66" stroke="var(--orbit-line)" strokeWidth="1" strokeDasharray="3 4" fill="none" />
 
-      {stages.map((st, idx) => {
-        const x = 28 + idx * 87;
-        const accent = st.name === 'speech' || st.name === 'package';
-        return (
-          <g key={st.id}>
+      <g transform="translate(56, 32)">
+        {/* Window frame */}
+        <rect
+          x="0"
+          y="0"
+          width="248"
+          height="130"
+          rx="10"
+          fill="var(--svg-node)"
+          stroke="var(--svg-line)"
+          strokeWidth="1.5"
+        />
+        <line x1="0" y1="24" x2="248" y2="24" stroke="var(--svg-stroke)" strokeWidth="1.2" />
+        <circle cx="14" cy="12" r="2.8" fill="var(--svg-line)" />
+        <circle cx="24" cy="12" r="2.8" fill="var(--svg-line)" opacity="0.7" />
+        <circle cx="34" cy="12" r="2.8" fill="var(--svg-line)" opacity="0.45" />
+
+        {/* Live URL label */}
+        <text
+          x="234"
+          y="15.5"
+          textAnchor="end"
+          fill="var(--accent)"
+          fontSize="8.5"
+          fontFamily="JetBrains Mono, monospace"
+        >
+          chow05.click
+        </text>
+
+        {/* Cart icon */}
+        <g transform="translate(112, 34)" stroke="var(--accent-bright)" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M0 0 H4 L7 14 H20 L23 4 H5" />
+          <circle cx="9" cy="19" r="1.6" fill="var(--accent-bright)" />
+          <circle cx="18" cy="19" r="1.6" fill="var(--accent-bright)" />
+        </g>
+
+        {/* 3 catalogue cards */}
+        {[0, 1, 2].map((i) => (
+          <g key={i} transform={`translate(${18 + i * 74}, 66)`}>
             <rect
-              x={x}
-              y="62"
-              width="76"
-              height="80"
-              rx="8"
-              fill="var(--svg-node)"
-              stroke={accent ? 'var(--accent-border)' : 'var(--svg-stroke)'}
-              strokeWidth={accent ? '1.4' : '1'}
+              x="0"
+              y="0"
+              width="64"
+              height="36"
+              rx="4"
+              fill={i === 1 ? 'var(--svg-plane-top)' : 'var(--svg-plane)'}
+              stroke={i === 1 ? 'var(--accent)' : 'var(--svg-stroke)'}
+              strokeWidth="1.2"
             />
-            <text
-              x={x + 12}
-              y="81"
-              fill="var(--text-muted)"
-              fontSize="8.5"
-              fontFamily="JetBrains Mono, monospace"
-            >
-              {st.id}
-            </text>
-            <text
-              x={x + 38}
-              y="106"
-              textAnchor="middle"
-              fill={accent ? 'var(--accent)' : 'var(--text)'}
-              fontSize="10.5"
-              fontWeight="600"
-              fontFamily="JetBrains Mono, monospace"
-            >
-              {st.name}
-            </text>
-            <text
-              x={x + 38}
-              y="125"
-              textAnchor="middle"
-              fill="var(--text-muted)"
-              fontSize="8.5"
-              fontFamily="JetBrains Mono, monospace"
-            >
-              {st.sub}
-            </text>
-            {idx < stages.length - 1 && (
-              <>
-                <line x1={x + 76} y1="102" x2={x + 86} y2="102" stroke="var(--svg-line)" strokeWidth="1.4" />
-                <polygon points={`${x + 82},98.5 ${x + 87},102 ${x + 82},105.5`} fill="var(--svg-line)" />
-              </>
-            )}
+            <line x1="4" y1="45" x2="56" y2="45" stroke="var(--svg-line)" strokeWidth="1.5" strokeLinecap="round" opacity="0.85" />
+            <line x1="4" y1="53" x2="40" y2="53" stroke="var(--svg-line)" strokeWidth="1.3" strokeLinecap="round" opacity="0.5" />
           </g>
-        );
-      })}
-
-      {/* Bottom guarantees */}
-      <rect x="28" y="168" width="136" height="62" rx="8" fill="var(--svg-node)" stroke="var(--svg-stroke)" />
-      <text x="42" y="191" fill="var(--accent)" fontSize="9.5" fontWeight="600" fontFamily="JetBrains Mono, monospace">
-        SSE LIVE STREAM
-      </text>
-      <text x="42" y="210" fill="var(--text-muted)" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-        polling fallback
-      </text>
-
-      <rect x="176" y="168" width="136" height="62" rx="8" fill="var(--svg-node)" stroke="var(--svg-stroke)" />
-      <text x="190" y="191" fill="var(--text)" fontSize="9.5" fontWeight="600" fontFamily="JetBrains Mono, monospace">
-        BILLING SAFE
-      </text>
-      <text x="190" y="210" fill="var(--text-muted)" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-        no auto-retry (409)
-      </text>
-
-      <rect x="324" y="168" width="128" height="62" rx="8" fill="var(--svg-node)" stroke="var(--svg-stroke)" />
-      <text x="338" y="191" fill="var(--text)" fontSize="9.5" fontWeight="600" fontFamily="JetBrains Mono, monospace">
-        CAPCUT ZIP
-      </text>
-      <text x="338" y="210" fill="var(--text-muted)" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
-        manifest + SRT/MP3
-      </text>
+        ))}
+      </g>
     </SvgFrame>
   );
 }
 
+/** Project 11: Text/Image inputs -> Stacked layers -> Video play screen */
+function PreviewVideoPlatform() {
+  return (
+    <SvgFrame label="Schematic diagram: Text and image inputs flowing through AI stages into video output">
+      <circle cx="180" cy="96" r="66" stroke="var(--orbit-line)" strokeWidth="1" strokeDasharray="3 4" fill="none" />
+
+      {/* Top input: Text script */}
+      <g transform="translate(36, 40)" stroke="var(--svg-line)" strokeWidth="1.4" fill="var(--svg-node)">
+        <rect x="0" y="0" width="48" height="44" rx="6" />
+        <text x="8" y="17" fill="var(--accent-bright)" fontSize="11" fontWeight="700" fontFamily="Newsreader, serif" stroke="none">
+          T
+        </text>
+        <line x1="18" y1="14" x2="40" y2="14" />
+        <line x1="8" y1="26" x2="40" y2="26" strokeOpacity="0.7" />
+        <line x1="8" y1="34" x2="32" y2="34" strokeOpacity="0.5" />
+      </g>
+
+      {/* Bottom input: Image frame */}
+      <g transform="translate(36, 108)" stroke="var(--svg-line)" strokeWidth="1.4" fill="var(--svg-node)">
+        <rect x="0" y="0" width="48" height="44" rx="6" />
+        <circle cx="15" cy="15" r="3.5" stroke="var(--accent)" fill="none" />
+        <path d="M8 36 L20 22 L30 30 L36 25 L42 36" fill="none" stroke="var(--text)" strokeWidth="1.2" />
+      </g>
+
+      {/* Merge connectors */}
+      <path d="M84 62 H104 V92 H122 M84 130 H104 V92" stroke="var(--svg-line)" strokeWidth="1.4" fill="none" />
+
+      {/* Center stacked layers */}
+      <g transform="translate(178, 96)">
+        <polygon points="0,10 42,30 0,50 -42,30" fill="var(--svg-plane)" stroke="var(--svg-line)" strokeWidth="1.3" />
+        <polygon points="0,-8 42,12 0,32 -42,12" fill="var(--svg-plane)" stroke="var(--accent)" strokeWidth="1.4" />
+        <polygon points="0,-26 42,-6 0,14 -42,-6" fill="var(--svg-plane-top)" stroke="var(--accent-bright)" strokeWidth="1.5" />
+        <polygon points="0,-44 42,-24 0,-4 -42,-24" fill="var(--svg-plane-top)" stroke="var(--accent-bright)" strokeWidth="1.5" />
+      </g>
+
+      {/* Arrow out */}
+      <path d="M230 92 H254 M248 86 L254 92 L248 98" stroke="var(--accent)" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+
+      {/* Right video output */}
+      <g transform="translate(262, 58)">
+        <rect x="0" y="0" width="66" height="68" rx="8" fill="var(--svg-node)" stroke="var(--accent)" strokeWidth="1.5" />
+        <rect x="8" y="10" width="50" height="36" rx="4" fill="var(--svg-plane)" stroke="var(--svg-stroke)" strokeWidth="1" />
+        <polygon points="28,20 28,36 42,28" fill="var(--accent-bright)" opacity="0.9" />
+        <line x1="12" y1="56" x2="54" y2="56" stroke="var(--svg-line)" strokeWidth="1.3" strokeLinecap="round" />
+        <circle cx="28" cy="56" r="2.8" fill="var(--accent-bright)" />
+      </g>
+    </SvgFrame>
+  );
+}
+
+/** Generic isometric schematic for projects 01-07 and 12-17 */
 function PreviewGenericWorkflow({
   project,
   compact,
@@ -397,31 +272,26 @@ function PreviewGenericWorkflow({
   compact: boolean;
 }) {
   return (
-    <SvgFrame
-      tag={`p-${project.id}`}
-      label={`Workflow diagram for project ${project.id}: ${project.title}`}
-    >
-      <text x="28" y="42" fill="var(--text-muted)" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
-        {`PROJECT ${project.id} / 17 · ${project.code ?? project.groupLabel.toUpperCase()}`}
-      </text>
+    <SvgFrame label={`Schematic workflow diagram for project ${project.id}: ${project.title}`}>
+      <circle cx="180" cy="96" r={compact ? 56 : 64} stroke="var(--orbit-line)" strokeWidth="1" strokeDasharray="3 4" fill="none" />
       {project.workflow.map((step, i) => {
-        const x = 28 + i * 146;
+        const x = 22 + i * 112;
         const isMid = i === 1;
         return (
           <g key={step.step}>
             <rect
               x={x}
-              y={compact ? 72 : 68}
-              width="128"
-              height={compact ? 112 : 122}
-              rx="8"
-              fill="var(--svg-node)"
-              stroke={isMid ? 'var(--accent-border)' : 'var(--svg-stroke)'}
-              strokeWidth={isMid ? '1.4' : '1'}
+              y="48"
+              width="92"
+              height="94"
+              rx="10"
+              fill={isMid ? 'var(--svg-plane-top)' : 'var(--svg-node)'}
+              stroke={isMid ? 'var(--accent)' : 'var(--svg-line)'}
+              strokeWidth={isMid ? '1.5' : '1.2'}
             />
             <text
-              x={x + 14}
-              y="92"
+              x={x + 12}
+              y="70"
               fill="var(--accent)"
               fontSize="10"
               fontWeight="600"
@@ -430,20 +300,20 @@ function PreviewGenericWorkflow({
               {step.step}
             </text>
             <text
-              x={x + 14}
-              y="118"
+              x={x + 12}
+              y="92"
               fill="var(--text)"
-              fontSize="12"
+              fontSize="11.5"
               fontWeight="600"
-              fontFamily="Plus Jakarta Sans, sans-serif"
+              fontFamily="Newsreader, serif"
             >
               {step.title}
             </text>
-            <foreignObject x={x + 14} y="128" width="102" height="60">
+            <foreignObject x={x + 12} y="100" width="70" height="36">
               <div
                 style={{
-                  fontSize: '9.5px',
-                  lineHeight: '1.35',
+                  fontSize: '8.5px',
+                  lineHeight: '1.3',
                   color: 'var(--text-secondary)',
                   fontFamily: 'JetBrains Mono, monospace',
                   overflow: 'hidden',
@@ -453,141 +323,111 @@ function PreviewGenericWorkflow({
               </div>
             </foreignObject>
             {i < 2 && (
-              <>
-                <line x1={x + 128} y1="128" x2={x + 144} y2="128" stroke="var(--svg-line)" strokeWidth="1.4" />
-                <polygon points={`${x + 140},124.5 ${x + 146},128 ${x + 140},131.5`} fill="var(--svg-line)" />
-              </>
+              <path
+                d={`M${x + 92} 95 H${x + 110} M${x + 105} 90 L${x + 110} 95 L${x + 105} 100`}
+                stroke="var(--accent)"
+                strokeWidth="1.4"
+                fill="none"
+                strokeLinecap="round"
+              />
             )}
           </g>
         );
       })}
-      <rect x="28" y="210" width="424" height="32" rx="6" fill="var(--svg-node)" stroke="var(--svg-stroke)" />
-      <text x="42" y="230" fill="var(--text-muted)" fontSize="9" fontFamily="JetBrains Mono, monospace">
-        {project.badges.slice(0, 3).join('  ·  ')}
-      </text>
     </SvgFrame>
   );
 }
 
 /**
- * Responsive 3-step inline SVG system workflow diagram for the Case-Study Drawer.
+ * Responsive 3-step Plan -> Retrieve & Rank -> Assess horizontal workflow diagram
+ * for the Case Study Drawer (matching Mockup 6).
  */
 export function SystemWorkflowDiagram({ project }: { project: ProjectItem }) {
   return (
-    <div className="rounded-xl border border-[var(--border)] bg-[var(--svg-bg)] p-4 sm:p-5">
-      {/* Desktop / tablet crisp horizontal SVG flow */}
+    <div className="relative overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--svg-bg)] p-4 sm:p-5">
+      {/* Subtle curved planetary arc inside the workflow box */}
       <svg
-        viewBox="0 0 720 166"
-        className="hidden sm:block w-full h-auto"
-        role="img"
-        aria-label={`Three-step system workflow for ${project.title}`}
-        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 800 120"
+        fill="none"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 w-full opacity-55"
       >
-        {project.workflow.map((step, idx) => {
-          const x = idx * 248;
-          const active = idx === 1;
-          return (
-            <g key={step.step}>
-              <rect
-                x={x + 2}
-                y="8"
-                width="220"
-                height="150"
-                rx="10"
-                fill="var(--svg-node)"
-                stroke={active ? 'var(--accent-border)' : 'var(--svg-stroke)'}
-                strokeWidth={active ? '1.5' : '1'}
-              />
-              <rect
-                x={x + 18}
-                y="24"
-                width="32"
-                height="20"
-                rx="4"
-                fill="var(--accent-soft)"
-                stroke="var(--accent-border)"
-              />
-              <text
-                x={x + 34}
-                y="37.5"
-                textAnchor="middle"
-                fill="var(--accent)"
-                fontSize="10.5"
-                fontWeight="600"
-                fontFamily="JetBrains Mono, monospace"
-              >
-                {step.step}
-              </text>
-              <text
-                x={x + 18}
-                y="68"
-                fill="var(--text)"
-                fontSize="14.5"
-                fontWeight="700"
-                fontFamily="Plus Jakarta Sans, sans-serif"
-              >
-                {step.title}
-              </text>
-              <foreignObject x={x + 18} y="79" width="188" height="68">
-                <div
-                  style={{
-                    fontSize: '11.5px',
-                    lineHeight: '1.45',
-                    color: 'var(--text-secondary)',
-                    fontFamily: 'JetBrains Mono, monospace',
-                  }}
-                >
-                  {step.flow}
-                </div>
-              </foreignObject>
-              {idx < 2 && (
-                <g>
-                  <line
-                    x1={x + 222}
-                    y1="83"
-                    x2={x + 245}
-                    y2="83"
-                    stroke="var(--accent)"
-                    strokeWidth="1.6"
-                  />
-                  <polygon
-                    points={`${x + 240},78 ${x + 248},83 ${x + 240},88`}
-                    fill="var(--accent)"
-                  />
-                </g>
-              )}
-            </g>
-          );
-        })}
+        <path d="M0 110 Q400 18 800 110" stroke="var(--accent)" strokeWidth="1.2" opacity="0.6" />
+        <ellipse cx="400" cy="210" rx="480" ry="155" stroke="var(--orbit-line)" strokeWidth="0.9" />
       </svg>
 
-      {/* Mobile stacked flow for crisp readability at 360px */}
-      <ol className="sm:hidden flex flex-col gap-3">
-        {project.workflow.map((step, idx) => (
-          <li key={step.step} className="relative flex flex-col gap-1.5">
-            <div
-              className={`rounded-lg border p-3.5 bg-[var(--svg-node)] ${
-                idx === 1 ? 'border-[var(--accent-border)]' : 'border-[var(--border)]'
-              }`}
-            >
-              <div className="flex items-center gap-2">
-                <span className="inline-flex rounded px-1.5 py-0.5 text-[11px] font-mono font-semibold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent-border)]">
-                  {step.step}
+      <div className="relative z-10 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
+        {project.workflow.map((step, idx) => {
+          const isMid = idx === 1;
+          const chips = step.flow
+            .split(/→|->|·|,/)
+            .map((s) => s.trim())
+            .filter((s) => s.length > 0 && s.length <= 24)
+            .slice(0, 4);
+
+          return (
+            <div key={step.step} className="relative flex flex-col">
+              <div
+                className={`flex h-full flex-col rounded-xl border bg-[var(--bg-elevated)]/90 p-4 backdrop-blur-sm ${
+                  isMid ? 'border-[var(--accent-border)]' : 'border-[var(--border)]'
+                }`}
+              >
+                <div className="flex items-start gap-3">
+                  <span
+                    className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border font-mono text-xs font-semibold ${
+                      isMid
+                        ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-bright)] node-glow'
+                        : 'border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
+                    }`}
+                  >
+                    {step.step}
+                  </span>
+                  <div className="min-w-0">
+                    <h4 className="font-serif-display text-lg font-medium leading-tight text-[var(--text)]">
+                      {step.title}
+                    </h4>
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                      {step.flow}
+                    </p>
+                  </div>
+                </div>
+
+                {chips.length > 0 && (
+                  <div className="mt-auto flex flex-wrap gap-1.5 pt-3.5">
+                    {chips.map((chip) => (
+                      <span
+                        key={chip}
+                        className="rounded-full border border-[var(--border)] bg-[var(--bg-subtle)]/80 px-2.5 py-0.5 font-mono text-[10px] text-[var(--text-secondary)]"
+                      >
+                        {chip}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Right arrow indicator on desktop */}
+              {idx < 2 && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none hidden sm:flex absolute -right-3.5 top-1/2 -translate-y-1/2 z-20 items-center justify-center text-[var(--accent)] font-mono text-sm"
+                >
+                  →
                 </span>
-                <span className="text-sm font-semibold text-[var(--text)]">{step.title}</span>
-              </div>
-              <p className="mt-2 font-mono text-xs leading-relaxed text-[var(--text-secondary)]">
-                {step.flow}
-              </p>
+              )}
+              {idx < 2 && (
+                <div
+                  aria-hidden="true"
+                  className="flex sm:hidden justify-center pt-1 text-[var(--accent)] font-mono text-xs"
+                >
+                  ↓
+                </div>
+              )}
             </div>
-            {idx < 2 && (
-              <div className="flex justify-center text-[var(--accent)] text-xs font-mono" aria-hidden="true">
-                ↓
-              </div>
-            )}
-          </li>
-        ))}
-      </ol>
+          );
+        })}
+      </div>
     </div>
   );
 }

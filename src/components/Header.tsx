@@ -11,10 +11,10 @@ interface HeaderProps {
 }
 
 const NAV_ITEMS = [
-  { id: 'highlights', label: 'Highlights' },
-  { id: 'projects', label: 'All Projects' },
+  { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
   { id: 'skills', label: 'Skills' },
+  { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ] as const;
 
@@ -44,10 +44,6 @@ export function Header({
 
   const handleNavClick = (id: (typeof NAV_ITEMS)[number]['id']) => {
     setMenuOpen(false);
-    if (id === 'highlights') {
-      onNavigateHighlights();
-      return;
-    }
     if (id === 'projects') {
       onNavigateAllProjects();
       return;
@@ -60,44 +56,51 @@ export function Header({
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full transition-colors duration-200 ${
+      className={`sticky top-0 z-40 w-full border-b transition-colors duration-200 ${
         scrolled
-          ? 'border-b border-[var(--border)] bg-[var(--bg-header)] backdrop-blur-md'
-          : 'border-b border-transparent bg-[var(--bg-header)]/60 backdrop-blur-sm'
+          ? 'border-[var(--border)] bg-[var(--bg-header)] backdrop-blur-md'
+          : 'border-[var(--border)]/70 bg-[var(--bg-header)]/80 backdrop-blur-sm'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <a
           href="#top"
-          className="group flex items-center gap-2.5 whitespace-nowrap text-[var(--text)] focus-visible:rounded-md"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigateHighlights();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          className="group flex flex-col leading-tight whitespace-nowrap text-[var(--text)] focus-visible:rounded-md"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] font-mono text-xs font-semibold tracking-tight transition-colors group-hover:border-[var(--accent-border)]">
-            <span className="text-[var(--text)]">C</span>
-            <span className="text-[var(--accent)]">L</span>
+          <span className="font-serif-display text-[1.22rem] font-semibold tracking-tight transition-colors group-hover:text-[var(--accent)]">
+            {profile.name}
           </span>
-          <span className="text-sm font-semibold tracking-tight">{profile.name}</span>
+          <span className="text-[11px] font-medium tracking-wide text-[var(--text-muted)]">
+            {profile.role}
+          </span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-1" aria-label="Primary navigation">
+        <nav className="hidden md:flex items-center gap-6" aria-label="Primary navigation">
           {NAV_ITEMS.map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => handleNavClick(item.id)}
-              className="rounded-md px-3 py-1.5 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text)] cursor-pointer whitespace-nowrap"
+              className="py-1 text-[13.5px] font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text)] cursor-pointer whitespace-nowrap"
             >
               {item.label}
             </button>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
+          <div className="hidden md:block h-5 w-px bg-[var(--border)]" aria-hidden="true" />
           <ThemeToggle />
 
           <button
             type="button"
             onClick={onDownloadCv}
-            className="hidden sm:inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 text-xs font-semibold text-[var(--accent-ink)] transition-opacity hover:opacity-90 cursor-pointer whitespace-nowrap"
+            className="hidden sm:inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)]/70 px-3.5 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent-border)] hover:text-[var(--accent)] cursor-pointer whitespace-nowrap"
           >
             <Download className="h-3.5 w-3.5" />
             Download CV
@@ -138,7 +141,7 @@ export function Header({
                 setMenuOpen(false);
                 onDownloadCv();
               }}
-              className="mt-2 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--accent-ink)] cursor-pointer"
+              className="mt-2 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent-pill)] px-4 text-sm font-semibold text-[var(--accent-pill-ink)] cursor-pointer"
             >
               <Download className="h-4 w-4" />
               Download CV

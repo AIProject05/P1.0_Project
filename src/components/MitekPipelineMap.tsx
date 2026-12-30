@@ -1,5 +1,14 @@
 import { useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import {
+  ArrowRight,
+  Database,
+  FileText,
+  Layers,
+  MessageSquareText,
+  Search,
+  ShieldCheck,
+  Wrench,
+} from 'lucide-react';
 import type { PipelinePart, ProjectItem } from '../types/portfolio';
 
 interface MitekPipelineMapProps {
@@ -27,6 +36,18 @@ const PART_FLOW_HINT: Record<PipelinePart, string> = {
   G: 'Cross-cutting foundation → auth/ACLs, budgets, caches, retries & traces across A–F',
 };
 
+const PART_ICON: Record<PipelinePart, typeof FileText> = {
+  A: FileText,
+  B: MessageSquareText,
+  C: Layers,
+  D: Search,
+  E: Wrench,
+  F: Database,
+  G: ShieldCheck,
+};
+
+const ORDERED_PARTS: PipelinePart[] = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+
 export function MitekPipelineMap({ projects, onOpenProject }: MitekPipelineMapProps) {
   const [hoveredPart, setHoveredPart] = useState<PipelinePart | null>(null);
 
@@ -48,6 +69,7 @@ export function MitekPipelineMap({ projects, onOpenProject }: MitekPipelineMapPr
   const renderNode = (part: PipelinePart, className = '') => {
     const project = byPart.get(part);
     if (!project) return null;
+    const Icon = PART_ICON[part];
     const active = hoveredPart === part;
     const connected = isHighlighted(part) && !active;
     const dimmed = isDimmed(part);
@@ -61,112 +83,120 @@ export function MitekPipelineMap({ projects, onOpenProject }: MitekPipelineMapPr
         onMouseLeave={() => setHoveredPart(null)}
         onFocus={() => setHoveredPart(part)}
         onBlur={() => setHoveredPart(null)}
-        className={`group flex flex-col justify-between rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
+        className={`group flex flex-col items-center justify-center rounded-xl border px-3 py-3.5 text-center transition-all cursor-pointer ${
           active
-            ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
+            ? 'border-[var(--accent)] bg-[var(--accent-soft)] node-glow'
             : connected
               ? 'border-[var(--accent-border)] bg-[var(--bg-elevated)]'
-              : 'border-[var(--border)] bg-[var(--bg-elevated)] hover:border-[var(--accent-border)]'
-        } ${dimmed ? 'opacity-50' : 'opacity-100'} ${className}`}
+              : 'border-[var(--border)] bg-[var(--bg-elevated)]/90 hover:border-[var(--accent-border)]'
+        } ${dimmed ? 'opacity-45' : 'opacity-100'} ${className}`}
       >
-        <div>
-          <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold">
-              <span className="rounded bg-[var(--accent-soft)] px-1.5 py-0.5 text-[var(--accent)] border border-[var(--accent-border)]">
-                Part {part}
-              </span>
-              <span className="text-[var(--text-muted)]">{project.id}</span>
-            </span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-[var(--text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent)]" />
-          </div>
-          <div className="mt-2.5 text-sm font-bold text-[var(--text)] leading-snug">
-            {project.shortTitle ?? project.title}
-          </div>
-          <p className="mt-1 text-xs leading-relaxed text-[var(--text-muted)] line-clamp-2">
-            {project.badges.join(' · ')}
-          </p>
+        <Icon className="h-5 w-5 stroke-[1.5] text-[var(--accent)] mb-2" aria-hidden="true" />
+        <div className="flex items-center justify-center gap-1.5 text-xs font-semibold text-[var(--text)] leading-snug">
+          <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] font-mono text-[10px] text-[var(--accent)]">
+            {part}
+          </span>
+          <span>{project.shortTitle ?? project.title}</span>
         </div>
       </button>
     );
   };
 
   return (
-    <div className="rounded-2xl border border-[var(--border)] bg-[var(--svg-bg)] p-4 sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border)]">
-        <div>
-          <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent)]">
-            MiTek Vietnam · 7-Module Pipeline Architecture
-          </p>
-          <p className="mt-1 text-sm text-[var(--text-secondary)]">
+    <div className="space-y-7">
+      {/* Architecture Diagram matching Mockup 5 */}
+      <div className="rounded-2xl border border-[var(--border)] bg-[var(--svg-bg)] p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
+          <p className="text-sm text-[var(--text-secondary)]">
             {hoveredPart
               ? PART_FLOW_HINT[hoveredPart]
               : 'Hover a module to inspect connections, or click any block to read its full case study.'}
           </p>
+          <span className="rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-0.5 font-mono text-[11px] text-[var(--text-muted)]">
+            Parts A–G · Mar–Sep 2026
+          </span>
         </div>
-        <span className="rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono text-[11px] text-[var(--text-muted)]">
-          Parts A–G · Mar–Sep 2026
-        </span>
+
+        {/* Diagram layout */}
+        <div className="mt-6 space-y-5">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-center">
+            {/* A: Ingestion & Indexing */}
+            <div className="lg:col-span-3 flex items-center gap-3">
+              {renderNode('A', 'flex-1 min-h-[104px]')}
+              <span className="hidden lg:inline text-[var(--accent)] font-mono text-sm" aria-hidden="true">
+                →
+              </span>
+            </div>
+
+            {/* Center hub: Knowledge Index + B + [C, D, E] */}
+            <div className="lg:col-span-6 space-y-3">
+              {renderNode('B', 'w-full')}
+              <div className="flex items-center justify-center font-mono text-[10.5px] text-[var(--text-muted)]" aria-hidden="true">
+                ↕ read scope · search evidence · run tools ↕
+              </div>
+              <div className="rounded-2xl border border-dashed border-[var(--orbit-line)] p-2.5">
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                  {renderNode('C', 'min-h-[96px]')}
+                  {renderNode('D', 'min-h-[96px]')}
+                  {renderNode('E', 'min-h-[96px]')}
+                </div>
+              </div>
+            </div>
+
+            {/* F: Async Memory Write */}
+            <div className="lg:col-span-3 flex items-center gap-3">
+              <span className="hidden lg:inline text-[var(--accent)] font-mono text-sm" aria-hidden="true">
+                →
+              </span>
+              {renderNode('F', 'flex-1 min-h-[104px]')}
+            </div>
+          </div>
+
+          {/* G: Reliability & Controls spanning underneath */}
+          <div className="rounded-full border border-dashed border-[var(--orbit-line)] p-1.5">
+            {renderNode('G', 'w-full rounded-full py-2.5')}
+          </div>
+        </div>
       </div>
 
-      {/* Layered architectural grid */}
-      <div className="mt-5 space-y-4">
-        {/* Offline lane + Online turn hub */}
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-stretch">
-          {/* Offline lane: Part A */}
-          <div className="lg:col-span-3 flex flex-col rounded-xl border border-dashed border-[var(--border-strong)] p-3">
-            <span className="mb-2 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
-              Offline Ingestion Path
-            </span>
-            {renderNode('A', 'flex-1')}
-            <div className="mt-2 hidden lg:flex items-center justify-center font-mono text-[10.5px] text-[var(--accent)]">
-              indexes → Part D
-            </div>
-          </div>
-
-          {/* Online turn lane: B orchestrating C, D, E */}
-          <div className="lg:col-span-6 flex flex-col rounded-xl border border-dashed border-[var(--accent-border)] p-3">
-            <span className="mb-2 font-mono text-[10px] uppercase tracking-wider text-[var(--accent)]">
-              Online Turn Lifecycle (B → C · D · E)
-            </span>
-            {renderNode('B')}
-            <div className="my-1.5 flex items-center justify-center gap-2 font-mono text-[10px] text-[var(--text-muted)]" aria-hidden="true">
-              <span>↓ read scope</span>
-              <span>·</span>
-              <span>↓ search evidence</span>
-              <span>·</span>
-              <span>↓ run tools</span>
-            </div>
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 flex-1">
-              {renderNode('C')}
-              {renderNode('D')}
-              {renderNode('E')}
-            </div>
-          </div>
-
-          {/* Async write lane: Part F */}
-          <div className="lg:col-span-3 flex flex-col rounded-xl border border-dashed border-[var(--border-strong)] p-3">
-            <span className="mb-2 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
-              Async Outbox Worker
-            </span>
-            {renderNode('F', 'flex-1')}
-            <div className="mt-2 hidden lg:flex items-center justify-center font-mono text-[10.5px] text-[var(--accent)]">
-              B outbox → F → refresh C
-            </div>
-          </div>
+      {/* Clean Pipeline Modules Index List (matching Mockup 5) */}
+      <div>
+        <div className="flex items-center gap-4">
+          <h3 className="shrink-0 font-serif-display text-2xl font-medium text-[var(--text)]">
+            Pipeline Modules
+          </h3>
+          <span className="h-px flex-1 bg-[var(--border)]" aria-hidden="true" />
         </div>
 
-        {/* Cross-cutting production controls foundation: Part G */}
-        <div className="rounded-xl border border-dashed border-[var(--border-strong)] p-3">
-          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
-              Shared Cross-Cutting Foundation (Applies Across Parts A–F)
-            </span>
-            <span className="font-mono text-[10px] text-[var(--text-muted)]">
-              Auth · ACLs · Caching · Budgets · Retries · Trace IDs · Retention
-            </span>
-          </div>
-          {renderNode('G')}
-        </div>
+        <ul className="mt-4 divide-y divide-[var(--border)] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)]/80">
+          {ORDERED_PARTS.map((part) => {
+            const project = byPart.get(part);
+            if (!project) return null;
+            return (
+              <li key={part}>
+                <button
+                  type="button"
+                  onClick={(e) => onOpenProject(project.id, e.currentTarget)}
+                  onMouseEnter={() => setHoveredPart(part)}
+                  onMouseLeave={() => setHoveredPart(null)}
+                  className="group flex w-full items-center gap-4 px-5 py-3.5 text-left transition-colors hover:bg-[var(--accent-soft)]/50 cursor-pointer"
+                >
+                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] font-mono text-xs font-semibold text-[var(--accent)]">
+                    {part}
+                  </span>
+                  <span className="w-44 shrink-0 text-sm font-semibold text-[var(--text)] sm:w-52">
+                    {project.shortTitle ?? project.title}
+                  </span>
+                  <span className="hidden sm:block h-4 w-px bg-[var(--border)]" aria-hidden="true" />
+                  <span className="hidden sm:block flex-1 truncate text-xs text-[var(--text-secondary)]">
+                    {project.summary}
+                  </span>
+                  <ArrowRight className="ml-auto h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-hover:translate-x-1 group-hover:text-[var(--accent)]" />
+                </button>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </div>
   );

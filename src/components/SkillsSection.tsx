@@ -1,7 +1,25 @@
+import {
+  Code2,
+  Database,
+  Layers,
+  Network,
+  Server,
+  Settings,
+} from 'lucide-react';
 import type { SkillGroup } from '../types/portfolio';
 
 interface SkillsSectionProps {
   skills: SkillGroup[];
+}
+
+function getCategoryIcon(category: string) {
+  const c = category.toLowerCase();
+  if (c.includes('rag') || c.includes('retrieval') || c.includes('ai')) return Layers;
+  if (c.includes('model') || c.includes('orchestration') || c.includes('agent')) return Network;
+  if (c.includes('language') || c.includes('backend')) return Code2;
+  if (c.includes('data') || c.includes('storage') || c.includes('vector')) return Database;
+  if (c.includes('web') || c.includes('cloud') || c.includes('delivery')) return Server;
+  return Settings;
 }
 
 export function SkillsSection({ skills }: SkillsSectionProps) {
@@ -12,39 +30,47 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div>
-          <p className="font-mono text-xs font-medium uppercase tracking-wider text-[var(--accent)]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--text-muted)]">
             Technical Stack
           </p>
-          <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-[var(--text)] sm:text-3xl">
-            Skills &amp; Capabilities
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
-            Tools, retrieval architectures, and operational practices applied across production
-            services and shipped independent systems.
+          <div className="mt-1.5 flex items-center gap-4">
+            <h2 className="shrink-0 font-serif-display text-3xl font-medium tracking-tight text-[var(--text)] sm:text-[2.35rem]">
+              Technical Skills
+            </h2>
+            <span className="h-px flex-1 bg-[var(--border)]" aria-hidden="true" />
+          </div>
+          <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
+            Key technologies and tools used to design, build, and operate real-world AI systems.
           </p>
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {skills.map((group) => (
-            <div key={group.id} className="surface-card rounded-xl p-5">
-              <h3 className="text-base font-bold tracking-tight text-[var(--text)]">
-                {group.category}
-              </h3>
-              <p className="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">
-                {group.description}
-              </p>
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {group.items.map((skill) => (
-                  <span
-                    key={skill}
-                    className="rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-1 font-mono text-[11px] font-medium text-[var(--text-secondary)]"
-                  >
-                    {skill}
-                  </span>
-                ))}
+          {skills.map((group) => {
+            const Icon = getCategoryIcon(group.category);
+            return (
+              <div key={group.id} className="surface-card rounded-2xl p-5">
+                <div className="flex items-center gap-2.5">
+                  <Icon className="h-5 w-5 shrink-0 stroke-[1.5] text-[var(--accent)]" aria-hidden="true" />
+                  <h3 className="font-serif-display text-xl font-medium tracking-tight text-[var(--text)]">
+                    {group.category}
+                  </h3>
+                </div>
+                <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
+                  {group.description}
+                </p>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {group.items.map((skill) => (
+                    <span
+                      key={skill}
+                      className="rounded-full border border-[var(--border)] bg-[var(--bg-subtle)]/70 px-3 py-1 font-mono text-[11px] font-medium text-[var(--text-secondary)]"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
